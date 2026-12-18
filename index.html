@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ayşe Sudenaz Saçan | Portfolyo</title>
-  <!-- YENİ: Stilleri ayrı bir dosyada tutuyoruz ve buradan bağlıyoruz -->
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== ÜST MENÜ ===== -->
   <header class="site-header">
     <a href="#" class="logo">AS<span>.</span></a>
     <nav>
@@ -21,7 +20,7 @@
   </header>
 
   <main>
-    <!-- ===== GİRİŞ (HERO) BÖLÜMÜ ===== -->
+
     <section class="hero">
       <p class="eyebrow">Bilgisayar Mühendisliği</p>
       <h1>Ayşe Sudenaz Saçan</h1>
@@ -32,7 +31,6 @@
       </div>
     </section>
 
-    <!-- ===== HAKKIMDA ===== -->
     <section id="hakkimda">
       <h2>Hakkımda</h2>
       <p>
@@ -48,7 +46,7 @@
         Bunların yanında ASP.NET Core, Redis ve RabbitMQ ile backend servisleri, Flutter ile
         mobil uygulama geliştirme deneyimim var.
       </p>
-      <!-- Yetenekler: her biri küçük bir "etiket" (chip) -->
+
       <div class="skills">
         <span>Python</span><span>Bilgisayarlı Görü</span><span>NLP</span>
         <span>React</span><span>TypeScript</span><span>Flutter</span><span>Dart</span>
@@ -58,8 +56,6 @@
       </div>
     </section>
 
-    <!-- ===== PROJELER ===== -->
-    <!-- Her proje bir <article> "kartı". Hepsi aynı yapıda, CSS hepsini aynı şekilde süsleyecek -->
     <section id="projeler">
       <h2>Projeler</h2>
       <div class="project-grid">
@@ -138,7 +134,6 @@
       </div>
     </section>
 
-    <!-- ===== EĞİTİM & DENEYİM ===== -->
     <section id="egitim">
       <h2>Eğitim & Deneyim</h2>
       <div class="timeline">
@@ -180,14 +175,13 @@
       </div>
     </section>
 
-    <!-- ===== İLETİŞİM ===== -->
     <section id="iletisim">
       <h2>İletişim</h2>
       <p>Bir proje, staj ya da iş fırsatı için bana ulaşabilirsin.</p>
       <div class="hero-buttons">
         <a href="https://github.com/Minesis" class="btn btn-primary" target="_blank">GitHub</a>
         <a href="https://www.linkedin.com/in/ay%C5%9Fesudenazsa%C3%A7an/" class="btn btn-primary" target="_blank">LinkedIn</a>
-        <!-- mailto: linkine tıklayınca e-posta programı açılır -->
+
         <a href="mailto:aysesudenazsacan@gmail.com" class="btn btn-outline">aysesudenazsacan@gmail.com</a>
       </div>
     </section>
@@ -197,27 +191,21 @@
     <p>© 2026 Ayşe Sudenaz Saçan</p>
   </footer>
 
-  <!-- ===== JAVASCRIPT =====
-       <script> etiketinin içi JavaScript kodudur.
-       Sayfanın en altına koyuyoruz ki önce bütün HTML yüklensin. -->
   <script>
-    // 1) Efekt uygulanacak öğeleri seç: bölüm başlıkları, kartlar, zaman çizelgesi maddeleri
+
     const ogeler = document.querySelectorAll("h2, .card, .timeline-item, .skills");
 
-    // 2) Hepsine başlangıçta "reveal" sınıfını ver (CSS bunları görünmez yapar)
     ogeler.forEach(oge => oge.classList.add("reveal"));
 
-    // 3) Gözlemci: bir öğe ekrana girdiğinde haber verir
     const gozlemci = new IntersectionObserver(girdiler => {
       girdiler.forEach(girdi => {
-        if (girdi.isIntersecting) {                 // öğe ekranda görünüyorsa
-          girdi.target.classList.add("visible");    // "visible" ekle -> belirsin
-          gozlemci.unobserve(girdi.target);         // bir kere yeter, izlemeyi bırak
+        if (girdi.isIntersecting) {
+          girdi.target.classList.add("visible");
+          gozlemci.unobserve(girdi.target);
         }
       });
-    }, { threshold: 0.15 });                        // %15'i görününce tetiklen
+    }, { threshold: 0.15 });
 
-    // 4) Gözlemciye her öğeyi izlemesini söyle
     ogeler.forEach(oge => gozlemci.observe(oge));
   </script>
 
