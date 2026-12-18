@@ -292,6 +292,12 @@ body {
   background-clip: text;
   color: transparent;
   animation: holo-kay 6s linear infinite;   /* 6 saniyede bir tur, sonsuza dek */
+
+  /* "y", "ş", "ç" gibi harflerin alta sarkan kuyrukları kutunun dışına taşıyordu.
+     Gradient sadece kutunun içini boyadığı için kuyruklar görünmez oluyordu.
+     Alta biraz iç boşluk (padding) vererek kutuyu uzatıyoruz. */
+  line-height: 1.2;
+  padding-bottom: 0.15em;
 }
 
 /* --- Logo noktası ve küçük üst yazı yeşil olsun --- */
