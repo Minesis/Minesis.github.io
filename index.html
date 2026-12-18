@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayşe Sudenaz Saçan | Portfolyo</title>
+  <!-- YENİ: Stilleri ayrı bir dosyada tutuyoruz ve buradan bağlıyoruz -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== ÜST MENÜ ===== -->
+  <header class="site-header">
+    <a href="#" class="logo">AS<span>.</span></a>
+    <nav>
+      <a href="#hakkimda">Hakkımda</a>
+      <a href="#projeler">Projeler</a>
+      <a href="#egitim">Eğitim & Deneyim</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== GİRİŞ (HERO) BÖLÜMÜ ===== -->
+    <section class="hero">
+      <p class="eyebrow">Bilgisayar Mühendisliği</p>
+      <h1>Ayşe Sudenaz Saçan</h1>
+      <p class="tagline">Yazılım, uygulamalı yapay zekâ ve veri odaklı uygulamalar.</p>
+      <div class="hero-buttons">
+        <a href="#projeler" class="btn btn-primary">Projelerime Göz At</a>
+        <a href="https://github.com/Minesis" class="btn btn-outline" target="_blank">GitHub</a>
+      </div>
+    </section>
+
+    <!-- ===== HAKKIMDA ===== -->
+    <section id="hakkimda">
+      <h2>Hakkımda</h2>
+      <p>
+        Süleyman Demirel Üniversitesi'nde Bilgisayar Mühendisliği son sınıf öğrencisiyim.
+        Yapay zekâ ve bilgisayarlı görü odaklı çalışıyor; makine öğrenmesi modellerini veri
+        hazırlığından değerlendirmeye kadar uçtan uca geliştirip gerçek kullanım senaryolarına
+        dönüştürüyorum.
+      </p>
+      <p>
+        Bitirme projemde YOLOv8 ve Deep SORT ile çok kameralı bir mağaza analitiği sistemi
+        geliştirdim. Türkçe metinlerde duygu sınıflandırması yaptım ve eğittiğim modeli
+        sunucuya ihtiyaç duymadan tarayıcıda çalışan bir web uygulamasına entegre ettim.
+        Bunların yanında ASP.NET Core, Redis ve RabbitMQ ile backend servisleri, Flutter ile
+        mobil uygulama geliştirme deneyimim var.
+      </p>
+      <!-- Yetenekler: her biri küçük bir "etiket" (chip) -->
+      <div class="skills">
+        <span>Python</span><span>Bilgisayarlı Görü</span><span>NLP</span>
+        <span>React</span><span>TypeScript</span><span>Flutter</span><span>Dart</span>
+        <span>C#</span><span>ASP.NET Core</span><span>SQL Server</span>
+        <span>Redis</span><span>RabbitMQ</span><span>Makine Öğrenmesi</span><span>OOP</span>
+        <span>İngilizce (B2)</span>
+      </div>
+    </section>
+
+    <!-- ===== PROJELER ===== -->
+    <!-- Her proje bir <article> "kartı". Hepsi aynı yapıda, CSS hepsini aynı şekilde süsleyecek -->
+    <section id="projeler">
+      <h2>Projeler</h2>
+      <div class="project-grid">
+
+        <article class="card">
+          <p class="card-tag">Bilgisayarlı Görü · Bitirme Projesi</p>
+          <h3>Retail Analytics</h3>
+          <p>Birden fazla kameradan raf ziyaretlerini ve bekleme sürelerini analiz eden uygulama.
+             YOLOv8 ile kişi tespiti, Deep SORT ile takip; sonuçlar Streamlit panelinde grafiklerle gösteriliyor.</p>
+          <p class="stack">Python · OpenCV · YOLOv8 · Deep SORT · PyTorch · Streamlit · SQLite</p>
+          <a href="https://github.com/Minesis/BitirmeProjesi" target="_blank">GitHub →</a>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">Mobil Uygulama · Takım Projesi</p>
+          <h3>Ne İzlesek?</h3>
+          <p>Kullanıcıların ne izleyeceğine karar vermesine yardımcı olan film keşif uygulaması.
+             Rastgele öneriler, kategori ve listeye göre keşif, izlenenler ve profil yönetimi.</p>
+          <p class="stack">Flutter · Dart · HTTP/JSON · SharedPreferences</p>
+          <a href="https://github.com/Minesis/Ne_izlesek" target="_blank">GitHub →</a>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">Backend Servisleri</p>
+          <h3>Ne İzlesek? API</h3>
+          <p>Film öneri ve kullanıcı verisi servis katmanı. Günlük film için Redis önbelleği,
+             izlenen film olayları için RabbitMQ mesaj kuyruğu kullanıyor.</p>
+          <p class="stack">C# · ASP.NET Core · EF Core · SQL Server · Redis · RabbitMQ</p>
+          <a href="https://github.com/Minesis/ne_izlesek_service" target="_blank">GitHub →</a>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">Uygulamalı NLP</p>
+          <h3>Duygu Atölyesi</h3>
+          <p>Türkçe günlük yazılarını sınıflandırıp aylık duygu dağılımını gösteren React uygulaması.
+             Model tarayıcıda çalışıyor; yazılar sunucuya gönderilmiyor.</p>
+          <p class="stack">React · TypeScript · Vite · Python · scikit-learn</p>
+          <a href="https://github.com/Minesis/Web_gelistirme_tnc" target="_blank">GitHub →</a>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">NLP · Google Colab</p>
+          <h3>Türkçe Duygu Sınıflandırma</h3>
+          <p>Türkçe metinleri altı duygu kategorisine ayıran model karşılaştırması.
+             En iyi sonuç: karakter TF-IDF + Linear SVM.</p>
+          <div class="metrics">
+            <div><strong>%96,06</strong><small>Test doğruluğu</small></div>
+            <div><strong>0,9606</strong><small>Macro F1</small></div>
+          </div>
+          <p class="stack">Python · pandas · scikit-learn · TF-IDF · LinearSVC</p>
+          <a href="https://colab.research.google.com/drive/1CJzHsniNdp7jh83GPg_gfpzCNPKHEQIB" target="_blank">Colab →</a>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">Bilgisayarlı Görü · Google Colab</p>
+          <h3>Atık Türü Sınıflandırma</h3>
+          <p>Karton, cam, metal, kâğıt, plastik ve çöp olmak üzere altı atık türünü
+             transfer öğrenme (MobileNetV2) ile sınıflandıran model.</p>
+          <div class="metrics">
+            <div><strong>%83,38</strong><small>Test doğruluğu</small></div>
+            <div><strong>0,7970</strong><small>Macro F1</small></div>
+          </div>
+          <p class="stack">Python · TensorFlow/Keras · MobileNetV2 · scikit-learn</p>
+          <a href="https://colab.research.google.com/drive/1IbfWhoJdTbEcru821UpTHZ8OZDoP44yd" target="_blank">Colab →</a>
+        </article>
+
+        <article class="card">
+          <p class="card-tag">Donanım · Hobi Projesi</p>
+          <h3>Otonom Araba</h3>
+          <p>Çizgi takip eden, mesafe sensörüyle duran ve Bluetooth ile kontrol edilebilen bir araba.
+             Sonrasında ortamın en karanlık ya da en aydınlık noktasında duran, parkuru sensörlerle
+             tamamlayan ikinci bir versiyon geliştirdim.</p>
+          <p class="stack">Mikrodenetleyici · Sensörler · Bluetooth</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== EĞİTİM & DENEYİM ===== -->
+    <section id="egitim">
+      <h2>Eğitim & Deneyim</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <p class="date">Eylül 2023 – Şubat 2027 (beklenen mezuniyet)</p>
+          <h3>Süleyman Demirel Üniversitesi</h3>
+          <p>Bilgisayar Mühendisliği · GNO 3.21 / 4.00</p>
+        </div>
+        <div class="timeline-item">
+          <p class="date">Eylül 2021 – Haziran 2023</p>
+          <h3>Burdur Mehmet Akif Ersoy Üniversitesi</h3>
+          <p>Bilgisayar Mühendisliği · GNO 3.83 / 4.00 · İngilizce hazırlık sınıfı</p>
+        </div>
+        <div class="timeline-item">
+          <p class="date">Ağustos – Eylül 2026</p>
+          <h3>Yazılım Stajyeri · AFAD Denizli</h3>
+          <p>Tekrarlayan işleri otomatikleştiren Python betikleri geliştirdim. TÜBİTAK bağlantılı,
+             Denizli Havzası'nda deprem riskini azaltmaya yönelik projede saha verilerini saklama ve
+             görselleştirme görevlerinde yer aldım.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="date">Temmuz – Ağustos 2026</p>
+          <h3>IT Donanım Stajyeri · AFAD Denizli</h3>
+          <p>Donanım ve yazılım sorunlarında teknik destek; bilgisayar kurulumu, bakım, arıza giderme
+             ve ağ yapılandırması.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="date">2026</p>
+          <h3>BTK Akademi Sertifikaları</h3>
+          <p>Python Programlama Dili · C# Programlama · Uygulamalarla SQL Öğreniyorum ·
+             Machine Learning · Git & GitHub</p>
+        </div>
+        <div class="timeline-item">
+          <p class="date">Eylül – Ekim 2026 · 40 saat</p>
+          <h3>Yapay Zekâ Mesleki Gelişim Programı</h3>
+          <p>Software Persona / TNC Group. Python, web geliştirme, yapay zekâ ve makine/derin
+             öğrenme uygulamalarını kapsayan eğitim ve mentorluk programı.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== İLETİŞİM ===== -->
+    <section id="iletisim">
+      <h2>İletişim</h2>
+      <p>Bir proje, staj ya da iş fırsatı için bana ulaşabilirsin.</p>
+      <div class="hero-buttons">
+        <a href="https://github.com/Minesis" class="btn btn-primary" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/ay%C5%9Fesudenazsa%C3%A7an/" class="btn btn-primary" target="_blank">LinkedIn</a>
+        <!-- mailto: linkine tıklayınca e-posta programı açılır -->
+        <a href="mailto:aysesudenazsacan@gmail.com" class="btn btn-outline">aysesudenazsacan@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Ayşe Sudenaz Saçan</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT =====
+       <script> etiketinin içi JavaScript kodudur.
+       Sayfanın en altına koyuyoruz ki önce bütün HTML yüklensin. -->
+  <script>
+    // 1) Efekt uygulanacak öğeleri seç: bölüm başlıkları, kartlar, zaman çizelgesi maddeleri
+    const ogeler = document.querySelectorAll("h2, .card, .timeline-item, .skills");
+
+    // 2) Hepsine başlangıçta "reveal" sınıfını ver (CSS bunları görünmez yapar)
+    ogeler.forEach(oge => oge.classList.add("reveal"));
+
+    // 3) Gözlemci: bir öğe ekrana girdiğinde haber verir
+    const gozlemci = new IntersectionObserver(girdiler => {
+      girdiler.forEach(girdi => {
+        if (girdi.isIntersecting) {                 // öğe ekranda görünüyorsa
+          girdi.target.classList.add("visible");    // "visible" ekle -> belirsin
+          gozlemci.unobserve(girdi.target);         // bir kere yeter, izlemeyi bırak
+        }
+      });
+    }, { threshold: 0.15 });                        // %15'i görününce tetiklen
+
+    // 4) Gözlemciye her öğeyi izlemesini söyle
+    ogeler.forEach(oge => gozlemci.observe(oge));
+  </script>
+
+</body>
+</html>

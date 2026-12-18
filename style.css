@@ -1,0 +1,355 @@
+/* =========================================================
+   1) DEĞİŞKENLER
+   Renkleri tek bir yerde tanımlıyoruz. Bir rengi değiştirmek
+   istersen sadece buradan değiştirmen yeterli!
+   ========================================================= */
+:root {
+  --bg: #0f1117;          /* arka plan (koyu) */
+  --bg-card: #181b24;     /* kartların arka planı */
+  --text: #e6e8ee;        /* ana yazı rengi */
+  --muted: #9aa1b2;       /* soluk yazı rengi */
+  --accent: #b46cff;      /* vurgu rengi (mor) */
+  --accent-2: #2cf5a6;    /* ikinci vurgu rengi (yeşil) */
+  --border: #2a2f3d;      /* çizgi rengi */
+  --radius: 14px;         /* köşe yuvarlaklığı */
+
+  /* HOLOGRAFİK GEÇİŞ (gradient): renkler soldan sağa birbirine karışır.
+     Mor -> yeşil -> turkuaz -> pembe -> tekrar mor */
+  --holo: linear-gradient(120deg, #b46cff, #2cf5a6, #5ee7ff, #ff7ad9, #b46cff);
+}
+
+/* =========================================================
+   2) GENEL AYARLAR
+   ========================================================= */
+* {
+  box-sizing: border-box;  /* genişlik hesaplarını kolaylaştırır */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* menüye tıklayınca yumuşak kaydırma */
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);   /* var(--isim) ile değişkeni kullanıyoruz */
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* =========================================================
+   3) ÜST MENÜ
+   ========================================================= */
+.site-header {
+  position: sticky;        /* sayfa kayınca menü üstte yapışık kalır */
+  top: 0;
+  z-index: 10;
+  display: flex;           /* flex: içindekileri yan yana dizer */
+  justify-content: space-between; /* logo sola, menü sağa */
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(15, 17, 23, 0.85);
+  backdrop-filter: blur(8px);    /* arkası buzlu cam gibi */
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+.logo span { color: var(--accent); }
+
+nav a {
+  color: var(--muted);
+  margin-left: 1.5rem;
+  font-size: 0.95rem;
+  transition: color 0.2s;  /* renk değişimi yumuşak olsun */
+}
+nav a:hover {               /* :hover = fare üstüne gelince */
+  color: var(--text);
+}
+
+/* =========================================================
+   4) BÖLÜMLER
+   ========================================================= */
+main {
+  max-width: 1000px;       /* içerik çok genişlemesin */
+  margin: 0 auto;          /* ve ortada dursun */
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 5rem 0;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+h2::after {                /* başlığın altına küçük renkli çizgi */
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* --- Giriş (hero) --- */
+.hero {
+  min-height: 80vh;        /* ekranın %80'i yüksekliğinde */
+  display: flex;
+  flex-direction: column;  /* alt alta diz */
+  justify-content: center;
+}
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem); /* ekran boyutuna göre büyür/küçülür */
+  line-height: 1.1;
+  margin: 0.5rem 0 1rem;
+}
+.tagline {
+  font-size: 1.3rem;
+  color: var(--muted);
+  max-width: 600px;
+}
+
+/* --- Butonlar --- */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;    /* tam yuvarlak kenar */
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+.btn:hover { transform: translateY(-2px); } /* hafif yukarı zıplar */
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-outline { border: 2px solid var(--accent); }
+
+/* --- Yetenek etiketleri --- */
+#hakkimda p { color: var(--muted); max-width: 750px; }
+#hakkimda p + p { margin-top: 1rem; }  /* bir paragraftan sonra gelen paragrafın üstüne boşluk */
+.skills {
+  display: flex;
+  flex-wrap: wrap;         /* sığmayanlar alt satıra geçsin */
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.skills span {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   5) PROJE KARTLARI
+   grid: kartları otomatik olarak sütunlara yerleştirir.
+   Geniş ekranda 2-3 sütun, telefonda 1 sütun olur.
+   ========================================================= */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+.card-tag {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card .stack {
+  font-size: 0.8rem;
+  margin-top: auto;        /* teknoloji listesini kartın altına iter */
+}
+.metrics {
+  display: flex;
+  gap: 1.5rem;
+}
+.metrics strong {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+.metrics small { color: var(--muted); }
+
+/* =========================================================
+   6) ZAMAN ÇİZELGESİ (Eğitim & Referanslar)
+   ========================================================= */
+.timeline {
+  border-left: 2px solid var(--border); /* soldaki dikey çizgi */
+  padding-left: 2rem;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+.timeline-item::before {   /* çizgi üzerindeki yuvarlak nokta */
+  content: "";
+  position: absolute;
+  left: calc(-2rem - 7px);
+  top: 0.4rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.date { color: var(--accent); font-size: 0.85rem; }
+.timeline-item p:last-child { color: var(--muted); }
+
+/* =========================================================
+   7) ALT BİLGİ
+   ========================================================= */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+/* =========================================================
+   7.5) KAYDIRINCA BELİRME EFEKTİ
+   .reveal  -> başlangıç hâli: görünmez ve biraz aşağıda
+   .visible -> JavaScript bu sınıfı ekleyince yerine kayar ve görünür
+   transition sayesinde bu değişim 0.7 saniyede yumuşakça olur.
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   7.6) HOLOGRAFİK TASARIM
+   ========================================================= */
+
+/* --- Animasyon tanımı ---
+   @keyframes bir animasyona isim verir ve adımlarını tanımlar.
+   Burada arka plandaki renk geçişini soldan sağa kaydırıyoruz. */
+@keyframes holo-kay {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* --- Arka plandaki mor ve yeşil ışık lekeleri ---
+   radial-gradient: ortadan dışa doğru solan yuvarlak bir renk */
+body {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(180, 108, 255, 0.18), transparent 40%),
+    radial-gradient(circle at 85% 60%, rgba(44, 245, 166, 0.12), transparent 40%),
+    var(--bg);
+  background-attachment: fixed;  /* kaydırırken lekeler yerinde kalsın */
+}
+
+/* --- İsimde akan holografik yazı ---
+   Yazının içini gradient ile doldurmak için:
+   1) arka plana gradient koy  2) arka planı yazının şekline kırp  3) yazıyı şeffaf yap */
+.hero h1 {
+  background: var(--holo);
+  background-size: 200% auto;          /* gradient iki kat geniş, kaydırabilelim diye */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holo-kay 6s linear infinite;   /* 6 saniyede bir tur, sonsuza dek */
+}
+
+/* --- Logo noktası ve küçük üst yazı yeşil olsun --- */
+.logo span, .eyebrow { color: var(--accent-2); }
+
+/* --- Ana buton: holografik dolgu --- */
+.btn-primary {
+  background: var(--holo);
+  background-size: 200% auto;
+  color: #0f1117;
+  animation: holo-kay 6s linear infinite;
+}
+
+/* --- Başlık altı çizgisi ve zaman çizelgesi noktaları --- */
+h2::after,
+.timeline-item::before {
+  background: var(--holo);
+}
+.timeline-item::before {
+  box-shadow: 0 0 12px rgba(44, 245, 166, 0.6);  /* noktalar hafifçe parlasın */
+}
+
+/* --- Kartlarda holografik çerçeve ---
+   Hile: iki katmanlı arka plan.
+   Üst katman (padding-box) kartın içini koyu boyar,
+   alt katman (border-box) gradienttir ve sadece şeffaf kenarlıktan görünür. */
+.card {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    linear-gradient(120deg, rgba(180,108,255,0.35), rgba(44,245,166,0.35)) border-box;
+}
+.card:hover {
+  border-color: transparent;   /* eski düz mor kenarlığı iptal et, gradient görünsün */
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    var(--holo) border-box;
+  box-shadow: 0 10px 40px -10px rgba(180, 108, 255, 0.45),
+              0 0 30px -10px rgba(44, 245, 166, 0.4);   /* mor-yeşil parıltı */
+}
+
+/* --- Yetenek etiketleri üzerine gelince yeşil parlasın --- */
+.skills span { transition: border-color 0.2s, color 0.2s; }
+.skills span:hover {
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+/* --- Hareket hassasiyeti olan kullanıcılar için animasyonları kapat --- */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .btn-primary { animation: none; }
+}
+
+/* =========================================================
+   8) MOBİL UYUM (Responsive)
+   Ekran 640px'ten darsa bu kurallar devreye girer.
+   ========================================================= */
+@media (max-width: 640px) {
+  .site-header { flex-direction: column; gap: 0.5rem; }
+  nav a { margin: 0 0.6rem; font-size: 0.85rem; }
+}
